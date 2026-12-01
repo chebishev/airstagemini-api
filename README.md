@@ -3,3 +3,19 @@
 A minimal FastAPI backend for controlling Fujitsu AIRSTAGE air conditioners.
 
 Inspired by [pyairstage](https://github.com/danielkaldheim/pyairstage).
+
+## Installation ##
+0. Make sure that you have python installed and virtual environment:
+python -m virtualenv venv
+
+1. Instal requirements: 
+pip install -r requrements.txt
+
+2. Check env_sample and fill the needed data and create .env file in the root directory:
+- AIRSTAGE_API_KEY is needed only for security reasons. Otherwise everybody with access to your server can play with your AC
+Avoid http connections, because the API_KEY can be seen as plain text if someone is sniffing your network.
+- AIRSTAGE_USERNAME and AIRSTAGE_PASSWORD are the key to your successful connection to the AC
+- COUNTRY - I am not sure if there is right or wrong answer here. My observations are that only "eu" region is supported
+
+## Demo ##
+https://airstagemini-psjozjlcv-chebishev.vercel.app/docs

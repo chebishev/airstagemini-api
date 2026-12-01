@@ -11,7 +11,7 @@ python -m virtualenv venv
 1. Instal requirements: \
 pip install -r requrements.txt
 
-2. Check env_sample and fill the needed data and create .env file in the root directory:\
+2. Check env_sample and fill the needed data and create .env file in the root directory:
 - AIRSTAGE_API_KEY is needed only for security reasons. Otherwise everybody with access to your server can play with your AC
 Avoid http connections, because the API_KEY can be seen as plain text if someone is sniffing your network.
 - AIRSTAGE_USERNAME and AIRSTAGE_PASSWORD are the key to your successful connection to the AC

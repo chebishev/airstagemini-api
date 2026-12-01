@@ -2,6 +2,9 @@
 
 A minimal FastAPI backend for controlling Fujitsu AIRSTAGE air conditioners.
 
+This project is used by ZeppOS App: \
+https://github.com/chebishev/airstage-mini
+
 Inspired by [pyairstage](https://github.com/danielkaldheim/pyairstage).
 
 ## Installation ##

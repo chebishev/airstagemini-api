@@ -90,7 +90,7 @@ api_router = APIRouter(
 app = FastAPI(
     title="Airstage Mini API",
     description="Minimal FastAPI backend for Airstage AC devices",
-    version="1.0.0",
+    version="1.0.2",
     lifespan=lifespan,
     contact={
         "name": "Atanas Chebishev",
@@ -101,7 +101,6 @@ app = FastAPI(
         "name": "MIT License",
         "identifier": "MIT",
     },
-    # root_path="/airstagemini"
 )
 
 
@@ -110,13 +109,22 @@ def favicon():
     return FileResponse("favicon.ico")
 
 
-@public_router.get("/")
+@public_router.get("/", tags=["Just in case you didn't hit the docs page"])
 def read_root():
     return {"message": "Airstage Mini API up and running"}
 
 
-@api_router.get("/device/status")
+@api_router.get("/device/status", tags=["Get AC device state"])
 async def get_device_status(request: Request):
+    """
+    Refresh device parameters on background 
+
+    Returns: 
+    **power** true/false
+    **temperature** int/float
+    **operating_mode** string(AUTO, COOL, FAN, HEAT, DRY)
+    **fan_speed** string(AUTO, QUIET, LOW, MEDIUM, HIGH)
+    """
     device = request.app.state.device
 
     await device.refresh_parameters()
@@ -132,8 +140,13 @@ async def get_device_status(request: Request):
     }
 
 
-@api_router.post("/device/settings")
+@api_router.post("/device/settings", tags=["Set AC Device State"])
 async def set_device_settings(data: DeviceSettings, request: Request):
+    """
+    Gets power, mode, fan, temperature from the watch
+    Updates only changed by the user parameters
+    Returns status and message/result, depending of the data received
+    """
     device = request.app.state.device
     await device.refresh_parameters()
 

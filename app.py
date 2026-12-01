@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from aiohttp import ClientSession
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, APIRouter, Depends, Header, HTTPException
+from fastapi.responses import FileResponse
 
 from airstageApi import ApiCloud
 from airstageAC import AirstageAC, OperationMode, FanSpeed

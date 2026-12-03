@@ -42,6 +42,7 @@ async def lifespan(app: FastAPI):
     app.state.api = None
     app.state.device = None
     app.state.device_model = None
+    app.state.connection_status = None
 
     session = ClientSession()
     app.state.session = session
@@ -58,17 +59,22 @@ async def lifespan(app: FastAPI):
         )
 
         print("AIRSTAGE: requesting devices...")
+        # Get all the devices for that account
         devices = await api.get_devices()
+        print(devices)
 
         if devices:
+            # Get the first device's DSN
             dsn = next(iter(devices))
-            device_model = devices[dsn]['model']
+            device_model = devices[dsn].get("model", "Unknown")
+            connection_status = devices[dsn].get("connectionStatus", "Unknown")
             print("AIRSTAGE: refreshing parameters...")
             device = AirstageAC(dsn, api)
             await device.refresh_parameters()
             app.state.api = api
             app.state.device = device
             app.state.device_model = device_model
+            app.state.connection_status = connection_status
 
             print("AIRSTAGE initialized:", dsn)
         else:
@@ -123,6 +129,7 @@ async def get_device_status(request: Request):
 
     Returns:
     **model** string(AP-XXXX)
+    **status** string(Online)
     **power** true/false
     **temperature** int/float
     **operating_mode** string(AUTO, COOL, FAN, HEAT, DRY)
@@ -130,6 +137,7 @@ async def get_device_status(request: Request):
     """
     device = request.app.state.device
     model = request.app.state.device_model
+    status = request.app.state.connection_status
 
     await device.refresh_parameters()
 
@@ -137,6 +145,7 @@ async def get_device_status(request: Request):
         "status": "success",
         "data": {
             "model": model,
+            "status": status,
             "power": device.get_device_on_off_state(),
             "temperature": device.get_target_temperature(),
             "operating_mode": device.get_operating_mode(),

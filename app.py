@@ -61,7 +61,6 @@ async def lifespan(app: FastAPI):
         print("AIRSTAGE: requesting devices...")
         # Get all the devices for that account
         devices = await api.get_devices()
-        print(devices)
 
         if devices:
             # Get the first device's DSN

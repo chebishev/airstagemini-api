@@ -30,3 +30,6 @@ http://127.0.0.1:8000/docs
 
 ## Demo API documentation ##
 https://airstagemini-psjozjlcv-chebishev.vercel.app/docs
+
+## Demo Video ##
+[![YouTuve]](https://youtu.be/ot1mcGl4_eYZw)
